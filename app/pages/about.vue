@@ -26,9 +26,7 @@ useSeoMeta({
   <div>
     <AppNavbar />
     <main>
-      <div class="container2 about-title">
-        <h1 class="page-title">About Me</h1>
-      </div>
+      <PageTitle title="About Me" />
       <AboutContentCard />
     </main>
   </div>

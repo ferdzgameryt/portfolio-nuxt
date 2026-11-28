@@ -2,7 +2,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-// Image Modal
 const isModalOpen = ref(false)
 const selectedImage = ref('')
 
@@ -17,7 +16,6 @@ const closeModal = () => {
 }
 
 const url = useRequestURL()
-
 
 const title = 'Certifications | Jan Ferdie Almario'
 const description =
@@ -39,99 +37,42 @@ useSeoMeta({
   ogImage: `${url.origin}/img/powerpoint.jpg`, 
   ogImageAlt: 'Microsoft Office Specialist Word Associate badge',
 })
+
+const certifications = [
+  {
+    title: 'Word',
+    image: '/img/word.jpg',
+    verificationUrl: 'https://www.certiport.com/portal/pages/credentialverification.aspx',
+  },
+  {
+    title: 'PowerPoint',
+    image: '/img/powerpoint.jpg',
+    verificationUrl: 'https://www.certiport.com/portal/pages/credentialverification.aspx',
+  },
+]
 </script>
 
 <template>
   <div>
     <AppNavbar />
+    <PageTitle title="Certifications" />
 
-    <!-- Certifications Title -->
-
-  <div class="container2">
-    <h1 class="page-title">Certifications</h1>
-  </div>
-    <!-- Certification Cards -->
     <div class="flex flex-wrap justify-center gap-10">
-
-      <!-- Microsoft Word -->
-      <div
-        class="w-full sm:w-1/2 md:w-1/3 lg:w-1/4 p-4 aspect-4/3 text-center
-        bg-[#061d31] rounded-lg shadow-3xl shadow-[#1e2948]
-        mx-6 -mt-5 mb-18 hover:scale-105"
-      >
-        <img
-          src="/img/word.jpg"
-          alt="Microsoft Word Certification"
-          class="rounded-lg cursor-pointer"
-          @click="openModal('/img/word.jpg')"
-        />
-
-        <p class="block font-bold text-white-100 pt-2 mbe-3 m-2 text-2xl">
-          Microsoft Office Specialist:
-          <br />
-          Word
-          <br />
-          Associate
-        </p>
-
-        <a
-          href="https://www.certiport.com/portal/pages/credentialverification.aspx"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="mt-3 px-4 py-2 bg-[#23649d] text-white font-semibold
-          rounded-l hover:bg-[#18354E] transition"
-        >
-          Verify Certification
-        </a>
-      </div>
-
-      <!-- Microsoft PowerPoint -->
-      <div
-        class="w-full sm:w-1/2 md:w-1/3 lg:w-1/4 p-4 text-center
-        bg-[#061d31] rounded-lg mx-6 -mt-5 mb-18 hover:scale-105"
-      >
-        <img
-          src="/img/powerpoint.jpg"
-          alt="Microsoft PowerPoint Certification"
-          class="rounded-lg cursor-pointer"
-          @click="openModal('/img/powerpoint.jpg')"
-        />
-
-        <p class="block font-bold text-white-100 pt-2 mbe-3 m-2 text-2xl">
-          Microsoft Office Specialist:
-          <br />
-          PowerPoint
-          <br />
-          Associate
-        </p>
-
-        <a
-          href="https://www.certiport.com/portal/pages/credentialverification.aspx"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="mt-3 px-4 py-2 bg-[#23649d] text-white font-semibold
-          rounded-lg hover:bg-[#18354E] transition"
-        >
-          Verify Certification
-        </a>
-      </div>
-
-    </div>
-
-    <!-- Image Modal -->
-    <div
-      v-if="isModalOpen"
-      class="fixed inset-0 bg-black/80 flex items-center justify-center z-50"
-      @click="closeModal"
-    >
-      <img
-        :src="selectedImage"
-        alt="Certification Preview"
-        class="max-w-[90%] max-h-[90%] rounded shadow-lg"
-        @click.stop
+      <CertificationCard
+        v-for="certification in certifications"
+        :key="certification.title"
+        :title="certification.title"
+        :image="certification.image"
+        :verification-url="certification.verificationUrl"
+        @preview="openModal"
       />
     </div>
 
+    <CertificationModal
+      :open="isModalOpen"
+      :image="selectedImage"
+      @close="closeModal"
+    />
   </div>
 </template>
 

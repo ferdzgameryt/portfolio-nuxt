@@ -1,7 +1,6 @@
 <script setup>
 const url = useRequestURL()
 
-
 const title = 'Tech Stack | Jan Ferdie Almario'
 const description =
   'Explore the programming languages, development tools, and technologies that Jan Ferdie Almario uses and continues to learn as a BSIT student.'
@@ -21,68 +20,31 @@ useSeoMeta({
   ogUrl: url.href,
 })
 
+const technologies = [
+  { name: 'HTML', image: '/img/html.png' },
+  { name: 'CSS', image: '/img/css.png' },
+  { name: 'Git', image: '/img/git.png' },
+  { name: 'GitHub', image: '/img/github.png' },
+  { name: 'Java', image: '/img/javay.png' },
+  { name: 'Android Studio', image: '/img/android.png' },
+  { name: 'PostgreSQL', image: '/img/postgre.png' },
+  { name: 'C', image: '/img/c.png' },
+  { name: 'VS Code', image: '/img/vs.png' },
+  { name: 'JavaScript', image: '/img/javascript.png' },
+]
 </script>
 <template>
   <div>
     <AppNavbar />
-
-    <!-- Tech Stack Section -->
     <div class="container2">
-
-      <h1 class="page-title">Tech Stack</h1>
-
+      <PageTitle title="Tech Stack" />
       <div class="grid">
-
-        <div class="tech-card">
-          <img src="/img/html.png" alt="HTML">
-          <p>HTML</p>
-        </div>
-
-        <div class="tech-card">
-          <img src="/img/css.png" alt="CSS">
-          <p>CSS</p>
-        </div>
-
-        <div class="tech-card">
-          <img src="/img/git.png" alt="Git">
-          <p>Git</p>
-        </div>
-
-        <div class="tech-card">
-          <img src="/img/github.png" alt="GitHub">
-          <p>GitHub</p>
-        </div>
-
-        <div class="tech-card">
-          <img src="/img/javay.png" alt="Java">
-          <p>Java</p>
-        </div>
-
-        <div class="tech-card">
-          <img src="/img/android.png" alt="Android Studio">
-          <p>Android Studio</p>
-        </div>
-
-        <div class="tech-card">
-          <img src="/img/postgre.png" alt="PostgreSQL">
-          <p>PostgreSQL</p>
-        </div>
-
-        <div class="tech-card">
-          <img src="/img/c.png" alt="C">
-          <p>C</p>
-        </div>
-
-        <div class="tech-card">
-          <img src="/img/vs.png" alt="VS Code">
-          <p>VS Code</p>
-        </div>
-
-        <div class="tech-card">
-          <img src="/img/javascript.png" alt="JavaScript">
-          <p>JavaScript</p>
-        </div>
-
+        <TechStackCard
+          v-for="technology in technologies"
+          :key="technology.name"
+          :name="technology.name"
+          :image="technology.image"
+        />
       </div>
     </div>
   </div>
