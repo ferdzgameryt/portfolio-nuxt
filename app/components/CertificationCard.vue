@@ -1,8 +1,8 @@
 <template>
   <article
-    class="w-full sm:w-1/2 md:w-1/3 lg:w-1/4 p-4 text-center
+    class="certification-card p-4 text-center
     bg-[#061d31] rounded-lg shadow-3xl shadow-[#1e2948]
-    mx-6 -mt-5 mb-18 hover:scale-105"
+    hover:scale-105"
   >
     <img
       :src="image"

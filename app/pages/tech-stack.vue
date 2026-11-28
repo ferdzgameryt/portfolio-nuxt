@@ -36,16 +36,14 @@ const technologies = [
 <template>
   <div>
     <AppNavbar />
-    <div class="container2">
-      <PageTitle title="Tech Stack" />
-      <div class="grid">
-        <TechStackCard
-          v-for="technology in technologies"
-          :key="technology.name"
-          :name="technology.name"
-          :image="technology.image"
-        />
-      </div>
+    <PageTitle title="Tech Stack" />
+    <div class="tech-stack-section grid">
+      <TechStackCard
+        v-for="technology in technologies"
+        :key="technology.name"
+        :name="technology.name"
+        :image="technology.image"
+      />
     </div>
   </div>
 </template>

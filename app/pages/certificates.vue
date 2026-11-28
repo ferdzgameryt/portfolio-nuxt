@@ -57,7 +57,7 @@ const certifications = [
     <AppNavbar />
     <PageTitle title="Certifications" />
 
-    <div class="flex flex-wrap justify-center gap-10">
+    <div class="certifications-section flex flex-wrap justify-center gap-10">
       <CertificationCard
         v-for="certification in certifications"
         :key="certification.title"

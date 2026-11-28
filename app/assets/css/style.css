@@ -155,6 +155,21 @@ a{
     gap: 20px;
 }
 
+.tech-stack-section {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.certifications-section {
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.certification-card {
+    width: 450px;
+}
+
 .tech-card {
     flex: 1 1 200px;
     max-width: 220px;
@@ -183,16 +198,12 @@ a{
     box-shadow: 5px 5px white;
 }
 
-.container2{
-    max-width: 1000px;
-    margin: auto;
-    padding: 20px;
-    text-align: center;
-}
 
-.container2 h1{
-    font-size: 40px;
-    margin-bottom: 25px;
+.page-title-section {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px 20px 0;
+    text-align: center;
 }
 
 .about-title {
@@ -302,6 +313,18 @@ a{
 }
 
     /*TechStack*/
+    .tech-stack-section.grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .tech-stack-section .tech-card {
+        width: auto;
+        max-width: none;
+        flex: none;
+    }
+
     .tech-card img{
         width: 70px;
         height: 70px;
@@ -321,5 +344,16 @@ a{
     /* About */
     .about-page {
         padding: 0 16px;
+    }
+
+    .certifications-section {
+        padding: 0 16px;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .certification-card {
+        width: 100%;
+        max-width: 450px;
     }
 }

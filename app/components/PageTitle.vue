@@ -1,5 +1,5 @@
 <template>
-  <div class="container2">
+  <div class="page-title-section">
     <h1 class="page-title">{{ title }}</h1>
   </div>
 </template>
